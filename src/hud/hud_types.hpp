@@ -162,7 +162,8 @@ public:
             }
          }
 
-         const uint64_t after = generation.load(std::memory_order_acquire);
+         std::atomic_thread_fence(std::memory_order_acquire);
+         const uint64_t after = generation.load(std::memory_order_relaxed);
          if (before == after)
          {
             if (published_generation != nullptr)
